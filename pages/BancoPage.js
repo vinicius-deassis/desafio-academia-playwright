@@ -1,7 +1,7 @@
 export class BancoPage {
     constructor(page) {
         this.page = page;
-        this.access = page.getByTestId('module-card-banking').getByRole("Button");
+        this.access = page.getByRole('Heading', {name:"Banco Qa"}).locator("..").getByRole("Button",{name:"Acessar"});
         this.campoDeposito = page.getByLabel('Valor do depósito');
         this.btnAdicionarSaldo = page.getByRole('Button', {name:'Adicionar saldo'});
         this.msgConfirmacao = page.getByText('Saldo adicionado com sucesso');
