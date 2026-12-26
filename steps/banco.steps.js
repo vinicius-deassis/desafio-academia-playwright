@@ -26,7 +26,3 @@ Then('recebo a mensagem {string}', async ({}, arg) => {
   // From: features/banco.feature:15:9
 });
 
-Then('a quantia do meu saldo é acrescida.', async ({}) => {
-  // Step: E a quantia do meu saldo é acrescida.
-  // From: features/banco.feature:16:9
-});
