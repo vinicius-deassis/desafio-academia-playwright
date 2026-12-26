@@ -1,4 +1,4 @@
-# language pt
+# language: pt
 @desafio
 Funcionalidade: Transações na aba Banco QA na plataforma Testa Aí QA
     Como QA
