@@ -6,10 +6,10 @@ Funcionalidade: Transações na aba Banco QA na plataforma Testa Aí QA
     Para validar as regras de Transações
 
     Contexto: 
-        Dado faço o login com o meu usuário no .env 
+        Dado que acesso a plataforma
+        E faço o login com o meu usuário no .env
 
     Cenário: Depositar quantia na conta logada
-        Dado acesso a aba Banco QA 
-        Quando digito 100 na entrada do valor do depósito
-        E clico em "Adicionar saldo"
-        Então recebo a mensagem "Saldo adicionado com sucesso."
+        Dado que acesso a aba Banco QA 
+        Quando realizo um depósito de 100
+        Então recebo a mensagem de confirmação do depósito

@@ -1,28 +1,25 @@
 import { Given,Then,When } from "../support/bdd";
+import { expect } from "@playwright/test";
+import { BancoPage } from "../pages/BancoPage.js"
+import { LoginPage } from "../pages/LoginPage";
 
-
-Given('faço o login com o meu usuário no .env', async ({}) => {
-  // Step: Dado faço o login com o meu usuário no .env
-  // From: features/banco.feature:9:9
+Given('faço o login com o meu usuário no .env', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.fazerLogin(process.env.USUARIO_EMAIL, process.env.USUARIO_SENHA);
 });
 
-Given('acesso a aba Banco QA', async ({}) => {
-  // Step: Dado acesso a aba Banco QA
-  // From: features/banco.feature:12:9
+Given('que acesso a aba Banco QA', async ({page}) => {
+  const bancoPage = new BancoPage(page);
+  await bancoPage.acessarBancoQA();
 });
 
-When('digito {int} na entrada do valor do depósito', async ({}, arg) => {
-  // Step: Quando digito 100 na entrada do valor do depósito
-  // From: features/banco.feature:13:9
+When('realizo um depósito de {int}', async ({page}, quantidade) => {
+  const bancoPage = new BancoPage(page);
+  await bancoPage.depositarSaldo(quantidade);
 });
 
-When('clico em {string}', async ({}, arg) => {
-  // Step: E clico em "Adicionar saldo"
-  // From: features/banco.feature:14:9
-});
-
-Then('recebo a mensagem {string}', async ({}, arg) => {
-  // Step: Então recebo a mensagem "Saldo adicionado com sucesso."
-  // From: features/banco.feature:15:9
+Then('recebo a mensagem de confirmação do depósito', async ({page}) => {
+  const bancoPage = new BancoPage(page);
+  await expect(bancoPage.msgConfirmacao).toBeVisible();
 });
 

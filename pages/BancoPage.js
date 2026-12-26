@@ -3,17 +3,17 @@ export class BancoPage {
         this.page = page;
         this.access = page.getByTestId('module-card-banking').getByRole("Button");
         this.campoDeposito = page.getByLabel('Valor do depósito');
-        this.btnAdicionarSaldo = page.getByRole('Button',{name:'Adicionar saldo'});
+        this.btnAdicionarSaldo = page.getByRole('Button', {name:'Adicionar saldo'});
         this.msgConfirmacao = page.getByText('Saldo adicionado com sucesso');
 
     }
     
     async acessarBancoQA(){
-        this.acessarBancoQA.click();
+        await this.access.click();
     }
 
     async depositarSaldo(quantidade){
-        this.campoDeposito.fill(quantidade);
-        this.btnAdicionarSaldo.click()
+        await this.campoDeposito.fill(String(quantidade))
+        await this.btnAdicionarSaldo.click()
     }
 }
