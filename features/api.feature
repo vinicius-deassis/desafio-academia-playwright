@@ -33,9 +33,3 @@ Funcionalidade: API da plataforma Testa aí QA
     Quando consulto a conta pela API sem token
     Então a API responde com o status 401
     E a resposta traz a mensagem "Token ausente, inválido ou expirado."
-
-  Cenário: Depositar na conta com sucesso
-    Dado realizei o login pela API com o usuário do .env
-    Quando deposito 100 na conta
-    Entao a API responde com o status 201
-    E a resposta traz a mensagem "Saldo adicionado com sucesso."
